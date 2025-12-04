@@ -34,10 +34,16 @@ pub fn load() -> Result<DotEnvyConfig> {
         server,
         database,
         secret,
+        max_crew_per_mission,
     };
+
+    let max_crew_per_mission: ! = std :: env :: var(key: "MAX_CREW_PER_MISSION") Result<String, VarError>
+    .expect("missing value") String
+    .parse() ?;
 
     Ok(config)
 }
+
 
 pub fn get_stage() -> Stage {
     dotenvy::dotenv().ok();
